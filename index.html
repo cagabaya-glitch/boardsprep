@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprehensive Exam Study Coach</title>
+<meta name="theme-color" content="#1f3864">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--mute:#5b6475;--line:#dfe3ec;--brand:#1f3864;--brand2:#2f5fb3;--ok:#1a7f45;--okbg:#e5f5ec;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;--bar:#e6e9f1}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--card:#181c26;--ink:#e8ebf2;--mute:#9aa4b8;--line:#2a3040;--brand:#8fb1ff;--brand2:#6f97f0;--ok:#5ad08a;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1a18;--warn:#ffd27a;--warnbg:#3a2e10;--bar:#2a3040}}
+:root[data-theme="dark"]{--bg:#10131a;--card:#181c26;--ink:#e8ebf2;--mute:#9aa4b8;--line:#2a3040;--brand:#8fb1ff;--brand2:#6f97f0;--ok:#5ad08a;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1a18;--warn:#ffd27a;--warnbg:#3a2e10;--bar:#2a3040}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:0 0 4rem}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:860px;margin:0 auto;padding:0 1rem}
+h1{font-size:1.1rem;margin:.7rem 0 .3rem;color:var(--brand)}
+nav{display:flex;gap:.25rem;overflow-x:auto;padding-bottom:.5rem}
+nav button{flex:0 0 auto;background:none;border:1px solid transparent;color:var(--mute);padding:.4rem .8rem;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-current="page"]{background:var(--brand);color:var(--card);font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+main{padding-top:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 .9rem}
+.card h2{font-size:1rem;margin:0 0 .6rem}
+.big{font-size:1.35rem;font-weight:700;color:var(--brand)}
+.mute{color:var(--mute);font-size:.9rem}
+.banner{border-radius:12px;padding:.7rem 1rem;margin:0 0 .9rem;background:var(--warnbg);color:var(--warn);border:1px solid var(--line)}
+.banner.good{background:var(--okbg);color:var(--ok)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
+.stat{background:var(--bg);border-radius:10px;padding:.6rem .8rem}
+.stat b{display:block;font-size:1.2rem}
+button.btn,.btn{background:var(--brand);color:var(--card);border:0;border-radius:10px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+button.btn.alt{background:var(--bar);color:var(--ink)}
+button.btn.danger{background:var(--bad);color:#fff}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem}
+input[type=number]{width:6.5rem}
+label{display:block;margin:.5rem 0 .2rem;font-weight:600;font-size:.92rem}
+.bar{height:12px;background:var(--bar);border-radius:999px;overflow:hidden;margin:.3rem 0}
+.bar>i{display:block;height:100%;background:var(--brand2);border-radius:999px}
+.bar.exp>i{background:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:middle}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin:.4rem 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--brand2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.why{background:var(--bg);border-left:4px solid var(--brand2);padding:.6rem .8rem;border-radius:8px;margin:.6rem 0}
+.tag{display:inline-block;background:var(--bar);border-radius:6px;padding:.05rem .45rem;font-size:.8rem;color:var(--mute)}
+.hist-bar{display:flex;align-items:flex-end;gap:6px;height:110px;margin:.5rem 0}
+.hist-bar div{flex:1;background:var(--brand2);border-radius:5px 5px 0 0;min-width:14px;position:relative}
+.hist-bar span{position:absolute;top:-1.2rem;left:0;right:0;text-align:center;font-size:.72rem;color:var(--mute)}
+.small{font-size:.85rem}
+ul.clean{margin:.3rem 0;padding-left:1.1rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Comprehensive Exam Study Coach <span class="mute" id="countdown"></span></h1>
+  <nav id="nav" aria-label="Sections"></nav>
+</div></header>
+<div class="wrap"><main id="view" tabindex="-1"></main></div>
+
+<script src="data/plan.js"></script>
+<script src="data/questions.js"></script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props||{})){
+    if (k==="class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v===true) e.setAttribute(k,"");
+    else if (v!==false && v!=null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()){ if (c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(String(c))); }
+  return e;
+}
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today = () => ymd(new Date());
+const parseYmd = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const dayDiff = (a,b) => Math.round((parseYmd(b)-parseYmd(a))/86400000);
+const clamp = (n,lo,hi) => Math.min(hi, Math.max(lo,n));
+const pct = n => Math.round(n*100)+"%";
+
+/* ---------- state ---------- */
+const KEY = "examCoach.v1";
+const DEFAULT_ORDER = PLAN.map(p=>p.id);
+function freshState(){
+  return { order: DEFAULT_ORDER.slice(), read:{}, log:[], tests:[], q:{}, extraQ:[],
+    settings:{ time:"07:00", goal:10, notifs:false, start:"2026-11-23", deadline:"2027-04-30", testDay:0 },
+    notified:{ read:"", test:"" } };
+}
+let S = load();
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return freshState();
+    const o = JSON.parse(raw), f = freshState();
+    const m = Object.assign(f, o);
+    m.settings = Object.assign(f.settings, o.settings||{});
+    m.notified = Object.assign(f.notified, o.notified||{});
+    // keep order valid & complete
+    m.order = (m.order||[]).filter(id=>PLAN.some(p=>p.id===id));
+    PLAN.forEach(p=>{ if(!m.order.includes(p.id)) m.order.push(p.id); });
+    return m;
+  }catch(e){ return freshState(); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ /* storage unavailable */ } }
+
+const subj = id => PLAN.find(p=>p.id===id);
+const readOf = id => clamp(S.read[id]||0, 0, subj(id).pages);
+const totalPages = () => S.order.reduce((a,id)=>a+subj(id).pages,0);
+const totalRead = () => S.order.reduce((a,id)=>a+readOf(id),0);
+const currentId = () => S.order.find(id=>readOf(id)<subj(id).pages) || null;
+const allQ = () => window.QS.concat(S.extraQ);
+function blockFor(id,page){ const b=(subj(id).blocks||[]).find(b=>page>=b[0]&&page<=b[1]); return b?b[2]:""; }
+
+function addLog(entry){ S.log.push(Object.assign({d:today()}, entry)); save(); }
+function loggedDays(){ return new Set(S.log.map(e=>e.d)); }
+function streak(){
+  const days=loggedDays(); let d=new Date(); let n=0;
+  if(!days.has(ymd(d))) d.setDate(d.getDate()-1);
+  while(days.has(ymd(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+const readToday = () => S.log.some(e=>e.d===today() && e.pages>0);
+function lastNDays(n){ const t=today(); return S.log.filter(e=>dayDiff(e.d,t)>=0 && dayDiff(e.d,t)<n); }
+
+function pace(){
+  const total=totalPages(), read=totalRead(), t=today(), st=S.settings.start, dl=S.settings.deadline;
+  const span=Math.max(1,dayDiff(st,dl)), el=clamp(dayDiff(st,t),0,span);
+  const expected=Math.round(total*el/span), left=Math.max(0,dayDiff(t,dl));
+  return { total, read, expected, delta:read-expected, daysLeft:left, perDay: left>0?Math.ceil((total-read)/left):(total-read) };
+}
+
+/* ---------- views ---------- */
+const VIEWS = { today:"Today", plan:"Plan", test:"Weekly test", history:"Progress", settings:"Settings" };
+let current = "today", quiz = null;
+
+function renderNav(){
+  const nav=$("#nav"); nav.replaceChildren();
+  for(const [k,v] of Object.entries(VIEWS)){
+    const b=h("button",{type:"button",onclick:()=>{ if(k!=="test") quiz=null; go(k); }},v);
+    if(k===current) b.setAttribute("aria-current","page");
+    nav.append(b);
+  }
+  const dl=S.settings.deadline, dd=dayDiff(today(),dl);
+  $("#countdown").textContent = dd>=0 ? "· "+dd+" days to Apr 30 milestone" : "";
+}
+function go(v){ current=v; render(); window.scrollTo({top:0}); }
+function render(){
+  renderNav();
+  const v=$("#view"); v.replaceChildren();
+  ({today:viewToday, plan:viewPlan, test:viewTest, history:viewHistory, settings:viewSettings})[current](v);
+}
+
+function testDue(){
+  const last = S.tests.length ? S.tests[S.tests.length-1].d : null;
+  const eligible = eligibleQuestions(false).length;
+  if(!eligible) return false;
+  if(!last) return true;
+  return dayDiff(last,today())>=7;
+}
+
+function viewToday(v){
+  const id=currentId(), p=pace();
+  if(!readToday()) v.append(h("div",{class:"banner"},"You haven't logged any reading today. Even a few pages keeps the streak alive."));
+  else v.append(h("div",{class:"banner good"},"Reading logged today. Nice. Now do your Anki and a few practice questions."));
+  if(testDue()) v.append(h("div",{class:"banner"},"Your weekly test is due. ",h("button",{class:"btn alt",type:"button",onclick:()=>go("test")},"Take it now")));
+
+  const card=h("div",{class:"card"}); card.append(h("h2",null,"Today's reading"));
+  if(!id){ card.append(h("p",null,"Everything in your queue is marked read. Switch to cumulative review and practice questions.")); }
+  else{
+    const s=subj(id), r=readOf(id), a=r+1, b=Math.min(s.pages, r+S.settings.goal);
+    card.append(h("div",{class:"big"},s.name),
+      h("div",null,"Read pages ",h("b",null,a+"–"+b)," of "+s.pages+" ("+pct(r/s.pages)+" done)"));
+    const hint=blockFor(id,a); if(hint) card.append(h("div",{class:"mute"},"Section: "+hint));
+    card.append(h("div",{class:"bar"},h("i",{style:"width:"+(r/s.pages*100)+"%"})));
+    const amt=h("input",{type:"number",min:"1",max:String(s.pages-r),value:String(b-a+1),"aria-label":"Pages read"});
+    card.append(h("div",{class:"row"},
+      h("button",{class:"btn",type:"button",onclick:()=>{ markRead(id, b-r); }},"Done: I read pp. "+a+"–"+b),
+      h("span",{class:"mute"},"or"), amt,
+      h("button",{class:"btn alt",type:"button",onclick:()=>{ const n=Math.floor(Number(amt.value)); if(n>=1) markRead(id,n); }},"Log custom pages")));
+    card.append(h("p",{class:"mute small"},"Read actively: after each section, do the matching Anki cards and a few practice questions."));
+  }
+  v.append(card);
+
+  const ac=h("div",{class:"card"}); ac.append(h("h2",null,"Anki and practice today"));
+  const nu=h("input",{type:"number",min:"0",value:"0","aria-label":"New cards"}), rv=h("input",{type:"number",min:"0",value:"0","aria-label":"Review cards"}), pq=h("input",{type:"number",min:"0",value:"0","aria-label":"Practice questions"});
+  ac.append(h("div",{class:"row"},h("label",null,"New cards ",nu),h("label",null,"Reviews ",rv),h("label",null,"Practice Qs ",pq),
+    h("button",{class:"btn",type:"button",onclick:()=>{ const a=[nu,rv,pq].map(x=>Math.max(0,Math.floor(Number(x.value)||0))); if(a.some(Boolean)){ addLog({nu:a[0],rv:a[1],pq:a[2]}); render(); } }},"Save")));
+  const t=today(), tl=S.log.filter(e=>e.d===t);
+  ac.append(h("div",{class:"mute small"},"Logged today: "+tl.reduce((x,e)=>x+(e.pages||0),0)+" pages, "+tl.reduce((x,e)=>x+(e.nu||0),0)+" new cards, "+tl.reduce((x,e)=>x+(e.rv||0),0)+" reviews, "+tl.reduce((x,e)=>x+(e.pq||0),0)+" practice Qs"));
+  v.append(ac);
+
+  const pc=h("div",{class:"card"}); pc.append(h("h2",null,"Pace to April 30"));
+  pc.append(h("div",{class:"grid"},
+    h("div",{class:"stat"},"Pages read",h("b",null,p.read+" / "+p.total)),
+    h("div",{class:"stat"},"Plan says by today",h("b",null,String(p.expected))),
+    h("div",{class:"stat"},p.delta>=0?"Ahead by":"Behind by",h("b",null,Math.abs(p.delta)+" pp")),
+    h("div",{class:"stat"},"Needed per day",h("b",null,String(p.perDay))),
+    h("div",{class:"stat"},"Streak",h("b",null,streak()+" day"+(streak()===1?"":"s")))));
+  pc.append(h("div",{class:"bar"},h("i",{style:"width:"+(p.total?p.read/p.total*100:0)+"%"})),
+            h("div",{class:"bar exp"},h("i",{style:"width:"+(p.total?p.expected/p.total*100:0)+"%"})),
+            h("div",{class:"mute small"},"Top bar: your progress. Grey bar: where an even pace would have you today."));
+  if(p.delta<0) pc.append(h("p",null,"You're "+Math.abs(p.delta)+" pages behind an even pace. Not a crisis: "+p.perDay+" pages a day closes it. Don't skip tomorrow."));
+  v.append(pc);
+}
+function markRead(id,n){
+  const s=subj(id); const before=readOf(id);
+  S.read[id]=clamp(before+n,0,s.pages);
+  addLog({s:id,pages:S.read[id]-before}); render();
+}
+
+function viewPlan(v){
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"Reading queue"),h("p",{class:"mute small"},"Set 'pages read' to match reality. Questions in your weekly test only come from pages you've marked read. Use the arrows to reorder."));
+  const t=h("table"); t.append(h("tr",null,h("th",null,"Order"),h("th",null,"Subject"),h("th",null,"Pages read"),h("th",null,"%")));
+  S.order.forEach((id,i)=>{
+    const s=subj(id), inp=h("input",{type:"number",min:"0",max:String(s.pages),value:String(readOf(id)),"aria-label":"Pages read in "+s.name,onchange:e=>{ S.read[id]=clamp(Math.floor(Number(e.target.value)||0),0,s.pages); save(); render(); }});
+    t.append(h("tr",null,
+      h("td",null,h("button",{class:"btn alt",type:"button","aria-label":"Move up",disabled:i===0,onclick:()=>{ [S.order[i-1],S.order[i]]=[S.order[i],S.order[i-1]]; save(); render(); }},"↑")," ",
+                  h("button",{class:"btn alt",type:"button","aria-label":"Move down",disabled:i===S.order.length-1,onclick:()=>{ [S.order[i+1],S.order[i]]=[S.order[i],S.order[i+1]]; save(); render(); }},"↓")),
+      h("td",null,s.name,id===currentId()?h("span",{class:"tag"}," current"):null),
+      h("td",null,inp," / "+s.pages),
+      h("td",null,pct(readOf(id)/s.pages))));
+  });
+  c.append(h("div",{style:"overflow-x:auto"},t)); v.append(c);
+}
+
+/* ---------- test engine ---------- */
+function eligibleQuestions(includeUnread){
+  return allQ().filter(q=>subj(q.s) && (includeUnread || readOf(q.s)>=q.p));
+}
+function sample(pool,n){
+  const items=pool.map(q=>{ const st=S.q[q.id]||{s:0,m:0}; return {q, w:1+2*(st.m||0)+(st.s?0:1)}; });
+  const out=[];
+  while(out.length<n && items.length){
+    const tot=items.reduce((a,x)=>a+x.w,0); let r=Math.random()*tot, i=0;
+    for(;i<items.length;i++){ r-=items[i].w; if(r<=0) break; }
+    out.push(items.splice(Math.min(i,items.length-1),1)[0].q);
+  }
+  return out;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function viewTest(v){
+  if(quiz) return viewQuiz(v);
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"Weekly test"));
+  const last=S.tests.length?S.tests[S.tests.length-1]:null;
+  c.append(h("p",null,last?("Last test: "+last.d+" — "+last.c+"/"+last.n+" ("+pct(last.c/last.n)+")"):"No test taken yet."));
+  const incl=h("input",{type:"checkbox",id:"incl"}), nsel=h("select",{"aria-label":"Number of questions"},...[10,15,20,30].map(n=>h("option",{value:n,selected:n===15},n+" questions")));
+  const info=h("p",{class:"mute"});
+  const upd=()=>{ info.textContent=eligibleQuestions(incl.checked).length+" questions available"+(incl.checked?" (including pages you haven't read)":" from pages you've read"); };
+  incl.addEventListener("change",upd); upd();
+  c.append(h("div",{class:"row"},nsel,h("label",{style:"display:inline-flex;gap:.4rem;align-items:center;margin:0;font-weight:400"},incl,"Include unread pages")),info);
+  c.append(h("button",{class:"btn",type:"button",onclick:()=>{
+    const pool=eligibleQuestions(incl.checked);
+    if(!pool.length){ alert("No questions yet. Mark some pages as read in Plan (or tick 'Include unread pages')."); return; }
+    const items=sample(pool,Number(nsel.value)).map(q=>{ const order=shuffle([0,1,2,3].slice(0,q.o.length)); return {q,order,picked:null}; });
+    quiz={items,i:0,correct:0}; render();
+  }},"Start test"));
+  c.append(h("p",{class:"mute small"},"Questions you've missed before come up more often. Each result links back to the handout page to re-read."));
+  v.append(c);
+}
+function viewQuiz(v){
+  const it=quiz.items[quiz.i], q=it.q, total=quiz.items.length;
+  const c=h("div",{class:"card"});
+  c.append(h("div",{class:"mute"},"Question "+(quiz.i+1)+" of "+total+" · ",h("span",{class:"tag"},subj(q.s).name+" p."+q.p)));
+  c.append(h("h2",{style:"font-size:1.1rem;margin-top:.5rem"},q.q));
+  const box=h("div");
+  it.order.forEach(oi=>{
+    const b=h("button",{class:"opt",type:"button",onclick:()=>answer(oi)},q.o[oi]);
+    b.dataset.oi=oi; box.append(b);
+  });
+  c.append(box);
+  const fb=h("div"); c.append(fb); v.append(c);
+  function answer(oi){
+    if(it.picked!==null) return;
+    it.picked=oi; const ok=oi===q.a; if(ok) quiz.correct++;
+    const st=S.q[q.id]||{s:0,m:0}; st.s=(st.s||0)+1; st.m = ok ? Math.max(0,(st.m||0)-1) : (st.m||0)+1; S.q[q.id]=st; save();
+    [...box.children].forEach(b=>{ b.disabled=true; const k=Number(b.dataset.oi);
+      if(k===q.a){ b.classList.add("right"); b.prepend("✓ "); }
+      else if(k===oi){ b.classList.add("wrong"); b.prepend("✗ "); } });
+    fb.append(h("div",{class:"why"},h("b",null,ok?"Correct. ":"Not quite. "),q.w,h("div",{class:"mute small"},"Source: "+subj(q.s).name+", page "+q.p)),
+      h("button",{class:"btn",type:"button",onclick:()=>{ if(quiz.i<total-1){ quiz.i++; render(); } else finish(); }},quiz.i<total-1?"Next":"See results"));
+  }
+}
+function finish(){
+  const per={}, missed=[];
+  quiz.items.forEach(it=>{ const k=it.q.s; per[k]=per[k]||[0,0]; per[k][1]++; if(it.picked===it.q.a) per[k][0]++; else missed.push(it); });
+  S.tests.push({d:today(),n:quiz.items.length,c:quiz.correct,per,missed:missed.map(m=>m.q.id)}); save();
+  const fin=quiz; quiz=null; current="test"; renderNav();
+  const v=$("#view"); v.replaceChildren();
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"Results"),h("div",{class:"big"},fin.correct+" / "+fin.items.length+" ("+pct(fin.correct/fin.items.length)+")"));
+  if(missed.length){
+    c.append(h("p",null,"Re-read these, then retest in a few days:"));
+    const ul=h("ul",{class:"clean"}); missed.forEach(m=>ul.append(h("li",null,h("b",null,subj(m.q.s).name+" p."+m.q.p),": "+m.q.q+" → "+m.q.o[m.q.a])));
+    c.append(ul);
+  } else c.append(h("p",null,"Clean sheet. Raise the question count next time."));
+  c.append(h("button",{class:"btn",type:"button",onclick:()=>go("test")},"Back"));
+  v.append(c);
+}
+
+function viewHistory(v){
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"Weekly test scores"));
+  if(!S.tests.length) c.append(h("p",{class:"mute"},"No tests yet."));
+  else{
+    const bars=h("div",{class:"hist-bar",role:"img","aria-label":"Test score history"});
+    S.tests.slice(-12).forEach(t=>bars.append(h("div",{style:"height:"+Math.max(4,t.c/t.n*100)+"%",title:t.d+": "+t.c+"/"+t.n},h("span",null,pct(t.c/t.n)))));
+    c.append(bars);
+    const tb=h("table"); tb.append(h("tr",null,h("th",null,"Date"),h("th",null,"Score"),h("th",null,"%")));
+    S.tests.slice().reverse().slice(0,10).forEach(t=>tb.append(h("tr",null,h("td",null,t.d),h("td",null,t.c+"/"+t.n),h("td",null,pct(t.c/t.n)))));
+    c.append(tb);
+  }
+  v.append(c);
+  const a=h("div",{class:"card"}); a.append(h("h2",null,"Accuracy by subject (all tests)"));
+  const agg={}; S.tests.forEach(t=>Object.entries(t.per||{}).forEach(([k,[x,y]])=>{ agg[k]=agg[k]||[0,0]; agg[k][0]+=x; agg[k][1]+=y; }));
+  const ks=Object.keys(agg).filter(k=>subj(k));
+  if(!ks.length) a.append(h("p",{class:"mute"},"Take a test to see your weakest subjects."));
+  ks.sort((x,y)=>agg[x][0]/agg[x][1]-agg[y][0]/agg[y][1]).forEach(k=>{
+    a.append(h("div",null,subj(k).name+": "+pct(agg[k][0]/agg[k][1])+" ("+agg[k][0]+"/"+agg[k][1]+")"),h("div",{class:"bar"},h("i",{style:"width:"+(agg[k][0]/agg[k][1]*100)+"%"})));
+  });
+  v.append(a);
+  const w=lastNDays(7), sum=f=>w.reduce((x,e)=>x+(e[f]||0),0);
+  const wk=h("div",{class:"card"}); wk.append(h("h2",null,"Last 7 days"),h("div",{class:"grid"},
+    h("div",{class:"stat"},"Pages",h("b",null,String(sum("pages")))),
+    h("div",{class:"stat"},"New cards",h("b",null,String(sum("nu")))),
+    h("div",{class:"stat"},"Reviews",h("b",null,String(sum("rv")))),
+    h("div",{class:"stat"},"Practice Qs",h("b",null,String(sum("pq")))),
+    h("div",{class:"stat"},"Study days",h("b",null,new Set(w.map(e=>e.d)).size+" / 7"))));
+  v.append(wk);
+  const wq=Object.entries(S.q).filter(([,x])=>x.m>0).map(([id])=>allQ().find(q=>q.id===id)).filter(Boolean);
+  const wc=h("div",{class:"card"}); wc.append(h("h2",null,"Questions still missed ("+wq.length+")"));
+  if(!wq.length) wc.append(h("p",{class:"mute"},"None. Keep it that way."));
+  else{ const ul=h("ul",{class:"clean"}); wq.slice(0,25).forEach(q=>ul.append(h("li",null,h("b",null,subj(q.s).name+" p."+q.p),": "+q.q))); wc.append(ul); }
+  v.append(wc);
+}
+
+/* ---------- settings, reminders, backup ---------- */
+function icsDate(d,t){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+t.replace(":","")+"00"; }
+function buildICS(){
+  const now=new Date(), start=new Date(); if(start<now) start.setDate(start.getDate()+1);
+  const dow=["SU","MO","TU","WE","TH","FR","SA"][S.settings.testDay];
+  const stamp=now.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  const url=location.href.split("#")[0];
+  const ev=(uid,summary,desc,rrule)=>["BEGIN:VEVENT","UID:"+uid+"@exam-coach","DTSTAMP:"+stamp,"DTSTART:"+icsDate(start,S.settings.time),"DURATION:PT30M","RRULE:"+rrule,"SUMMARY:"+summary,"DESCRIPTION:"+desc+" "+url,
+    "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+summary,"END:VALARM","END:VEVENT"].join("\r\n");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Exam Study Coach//EN","CALSCALE:GREGORIAN",
+    ev("daily","Study: read pages + Anki","Open the study site, read today's pages, do Anki and a few practice questions.","FREQ=DAILY"),
+    ev("weekly","Weekly test","Take your weekly test and review the misses.","FREQ=WEEKLY;BYDAY="+dow),
+    "END:VCALENDAR"].join("\r\n");
+}
+function download(name,text,type){
+  const a=h("a",{href:URL.createObjectURL(new Blob([text],{type})),download:name}); document.body.append(a); a.click(); a.remove();
+}
+function validateQ(x){
+  return x && typeof x.s==="string" && subj(x.s) && Number.isInteger(x.p) && x.p>=1 && typeof x.q==="string" && x.q &&
+    Array.isArray(x.o) && x.o.length>=2 && x.o.length<=6 && x.o.every(o=>typeof o==="string") &&
+    Number.isInteger(x.a) && x.a>=0 && x.a<x.o.length && (x.w==null||typeof x.w==="string");
+}
+function viewSettings(v){
+  const st=S.settings;
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"Reminders"));
+  const time=h("input",{type:"time",value:st.time,onchange:e=>{ st.time=e.target.value||"07:00"; save(); }});
+  const goal=h("input",{type:"number",min:"1",max:"60",value:String(st.goal),onchange:e=>{ st.goal=clamp(Math.floor(Number(e.target.value)||10),1,60); save(); }});
+  const td=h("select",{onchange:e=>{ st.testDay=Number(e.target.value); save(); }},...["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].map((n,i)=>h("option",{value:i,selected:i===st.testDay},n)));
+  c.append(h("label",null,"Daily reminder time"),time,h("label",null,"Daily reading goal (pages)"),goal,h("label",null,"Weekly test day"),td);
+  const note=h("p",{class:"mute small"},"");
+  const nb=h("button",{class:"btn alt",type:"button",onclick:async()=>{
+    if(!("Notification" in window)){ note.textContent="This browser doesn't support notifications."; return; }
+    const p=await Notification.requestPermission();
+    st.notifs = p==="granted"; save();
+    note.textContent = st.notifs ? "Browser notifications on. They only fire while this page is open in a tab." : "Permission not granted.";
+  }},"Enable browser notifications");
+  c.append(h("div",{class:"row",style:"margin-top:.8rem"},nb,h("button",{class:"btn",type:"button",onclick:()=>download("study-reminders.ics",buildICS(),"text/calendar")},"Download calendar reminders (.ics)")),note,
+    h("p",{class:"mute small"},"Best option: import the .ics into your phone calendar so the alarms fire even when this site is closed. The repo also includes a GitHub Action that opens a daily 'Study today' issue so GitHub notifies you (see README)."));
+  v.append(c);
+
+  const d=h("div",{class:"card"}); d.append(h("h2",null,"Dates"));
+  d.append(h("label",null,"Tracking start"),h("input",{type:"date",value:st.start,onchange:e=>{ if(e.target.value){ st.start=e.target.value; save(); } }}),
+           h("label",null,"Milestone (all material read)"),h("input",{type:"date",value:st.deadline,onchange:e=>{ if(e.target.value){ st.deadline=e.target.value; save(); renderNav(); } }}));
+  v.append(d);
+
+  const b=h("div",{class:"card"}); b.append(h("h2",null,"Backup and questions"));
+  b.append(h("p",{class:"mute small"},"Progress is stored in this browser only. Export a backup to move between phone and laptop."));
+  const fileIn=h("input",{type:"file",accept:"application/json",hidden:true,onchange:async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{ const o=JSON.parse(await f.text()); if(!o||typeof o!=="object"||!Array.isArray(o.order)) throw new Error("not a backup");
+      S=Object.assign(freshState(),o); S.settings=Object.assign(freshState().settings,o.settings||{}); save(); alert("Backup restored."); render(); }
+    catch(err){ alert("That file isn't a valid backup."); }
+  }});
+  const qIn=h("input",{type:"file",accept:"application/json",hidden:true,onchange:async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{ const arr=JSON.parse(await f.text()); if(!Array.isArray(arr)) throw 0;
+      const good=arr.filter(validateQ).map((x,i)=>({id:"x-"+x.s+"-"+x.p+"-"+Date.now()+"-"+i,s:x.s,p:x.p,q:x.q,o:x.o,a:x.a,w:x.w||""}));
+      S.extraQ=S.extraQ.concat(good); save(); alert("Imported "+good.length+" of "+arr.length+" questions."); render(); }
+    catch(err){ alert("Couldn't read that file. Expected a JSON array of {s,p,q,o,a,w}."); }
+  }});
+  b.append(h("div",{class:"row"},
+    h("button",{class:"btn alt",type:"button",onclick:()=>download("exam-coach-backup-"+today()+".json",JSON.stringify(S),"application/json")},"Export backup"),
+    h("button",{class:"btn alt",type:"button",onclick:()=>fileIn.click()},"Restore backup"),
+    h("button",{class:"btn alt",type:"button",onclick:()=>qIn.click()},"Import questions"),fileIn,qIn),
+    h("p",{class:"mute small"},allQ().length+" questions loaded ("+S.extraQ.length+" imported). Question format: {\"s\":\"peds\",\"p\":12,\"q\":\"...\",\"o\":[\"A\",\"B\",\"C\",\"D\"],\"a\":0,\"w\":\"why\"}"));
+  b.append(h("div",{class:"row",style:"margin-top:.6rem"},h("button",{class:"btn danger",type:"button",onclick:()=>{ if(confirm("Erase all progress, logs and test history on this device?")){ S=freshState(); save(); render(); } }},"Reset everything")));
+  v.append(b);
+}
+
+/* ---------- in-page reminders (only while the tab is open) ---------- */
+function tick(){
+  const st=S.settings; if(!st.notifs || !("Notification" in window) || Notification.permission!=="granted") return;
+  const now=new Date(), hhmm=pad(now.getHours())+":"+pad(now.getMinutes()), t=today();
+  if(hhmm>=st.time){
+    if(!readToday() && S.notified.read!==t){ S.notified.read=t; save(); const id=currentId(); new Notification("Time to study", {body: id? "Read "+subj(id).name+" pp. "+(readOf(id)+1)+"–"+Math.min(subj(id).pages,readOf(id)+st.goal)+", then Anki." : "Review and practice questions today."}); }
+    if(now.getDay()===st.testDay && S.notified.test!==t && !S.tests.some(x=>x.d===t)){ S.notified.test=t; save(); new Notification("Weekly test day", {body:"Take your test and review the misses."}); }
+  }
+}
+setInterval(tick,60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ tick(); if(current==="today") render(); } });
+
+render(); tick();
+</script>
+</body>
+</html>
