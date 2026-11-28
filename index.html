@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprehensive Exam Study Coach</title>
-<meta name="theme-color" content="#1f3864">
+<meta name="theme-color" content="#dcebfb">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--mute:#5b6475;--line:#dfe3ec;--brand:#1f3864;--brand2:#2f5fb3;--ok:#1a7f45;--okbg:#e5f5ec;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;--bar:#e6e9f1}
-:root:not([data-theme="light"]){}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--card:#181c26;--ink:#e8ebf2;--mute:#9aa4b8;--line:#2a3040;--brand:#8fb1ff;--brand2:#6f97f0;--ok:#5ad08a;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1a18;--warn:#ffd27a;--warnbg:#3a2e10;--bar:#2a3040}}
-:root[data-theme="dark"]{--bg:#10131a;--card:#181c26;--ink:#e8ebf2;--mute:#9aa4b8;--line:#2a3040;--brand:#8fb1ff;--brand2:#6f97f0;--ok:#5ad08a;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1a18;--warn:#ffd27a;--warnbg:#3a2e10;--bar:#2a3040}
+:root{--bg:#eef5fd;--card:#ffffff;--ink:#27364d;--mute:#5f7088;--line:#d6e4f5;--brand:#3d74bd;--brand2:#8fbcf0;--onbrand:#ffffff;--ok:#1f7a4d;--okbg:#e4f6ec;--bad:#b04040;--badbg:#fdeeee;--warn:#7a5a1a;--warnbg:#fff6dc;--bar:#e1edfb;--soft:#f3f8fe;--glow:#dcebfb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c2a;--card:#1c2638;--ink:#e6eefb;--mute:#9db0cc;--line:#2c3a52;--brand:#9cc4f5;--brand2:#6f9fdc;--onbrand:#12203a;--ok:#6fd8a0;--okbg:#17332a;--bad:#ff9a9a;--badbg:#3a2226;--warn:#ffd88a;--warnbg:#3a3118;--bar:#2a3a55;--soft:#202c42;--glow:#223350}}
+:root[data-theme="dark"]{--bg:#141c2a;--card:#1c2638;--ink:#e6eefb;--mute:#9db0cc;--line:#2c3a52;--brand:#9cc4f5;--brand2:#6f9fdc;--onbrand:#12203a;--ok:#6fd8a0;--okbg:#17332a;--bad:#ff9a9a;--badbg:#3a2226;--warn:#ffd88a;--warnbg:#3a3118;--bar:#2a3a55;--soft:#202c42;--glow:#223350}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:0 0 4rem}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header{background:linear-gradient(135deg,var(--glow),var(--card));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .wrap{max-width:860px;margin:0 auto;padding:0 1rem}
 h1{font-size:1.1rem;margin:.7rem 0 .3rem;color:var(--brand)}
 nav{display:flex;gap:.25rem;overflow-x:auto;padding-bottom:.5rem}
 nav button{flex:0 0 auto;background:none;border:1px solid transparent;color:var(--mute);padding:.4rem .8rem;border-radius:999px;font:inherit;cursor:pointer}
-nav button[aria-current="page"]{background:var(--brand);color:var(--card);font-weight:600}
+nav button[aria-current="page"]{background:var(--brand);color:var(--onbrand);font-weight:600}
 nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
 main{padding-top:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 .9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;margin:0 0 1rem;box-shadow:0 2px 10px rgba(80,130,200,.08)}
 .card h2{font-size:1rem;margin:0 0 .6rem}
 .big{font-size:1.35rem;font-weight:700;color:var(--brand)}
 .mute{color:var(--mute);font-size:.9rem}
@@ -29,26 +28,37 @@ main{padding-top:1rem}
 .banner.good{background:var(--okbg);color:var(--ok)}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
-.stat{background:var(--bg);border-radius:10px;padding:.6rem .8rem}
+.stat{background:var(--soft);border-radius:12px;padding:.6rem .8rem}
 .stat b{display:block;font-size:1.2rem}
-button.btn,.btn{background:var(--brand);color:var(--card);border:0;border-radius:10px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer}
-button.btn.alt{background:var(--bar);color:var(--ink)}
-button.btn.danger{background:var(--bad);color:#fff}
+button.btn,.btn{background:var(--brand);color:var(--onbrand);border:0;border-radius:10px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+button.btn.alt{background:var(--bar);color:var(--ink);border:1px solid var(--line)}
+button.btn.danger{background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
 button.btn:disabled{opacity:.5;cursor:not-allowed}
-input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem}
 input[type=number]{width:6.5rem}
+textarea{width:100%;min-height:90px}
+a.btn{display:inline-block;text-decoration:none}
+.sw{width:2.4rem;height:2.4rem;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;font:inherit;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.5)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brand)}
+mark{background:#ffe9a8;color:#3a2e00;border-radius:3px;padding:0 2px}
+.hit{border-top:1px solid var(--line);padding:.7rem 0}
+.hit:first-child{border-top:0}
+.field{width:100%}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--soft);border-radius:12px;padding:.6rem .8rem .6rem 2.6rem;margin:.4rem 0;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:.7rem;top:.55rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--brand);color:var(--onbrand);font-size:.85rem;display:flex;align-items:center;justify-content:center;font-weight:700}
 label{display:block;margin:.5rem 0 .2rem;font-weight:600;font-size:.92rem}
-.bar{height:12px;background:var(--bar);border-radius:999px;overflow:hidden;margin:.3rem 0}
+.bar{height:14px;background:var(--bar);border-radius:999px;overflow:hidden;margin:.3rem 0}
 .bar>i{display:block;height:100%;background:var(--brand2);border-radius:999px}
 .bar.exp>i{background:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:middle}
-.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin:.4rem 0;font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin:.4rem 0;font:inherit;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--brand2)}
 .opt.right{background:var(--okbg);border-color:var(--ok)}
 .opt.wrong{background:var(--badbg);border-color:var(--bad)}
 .opt:disabled{cursor:default;color:var(--ink)}
-.why{background:var(--bg);border-left:4px solid var(--brand2);padding:.6rem .8rem;border-radius:8px;margin:.6rem 0}
+.why{background:var(--soft);border-left:4px solid var(--brand2);padding:.6rem .8rem;border-radius:8px;margin:.6rem 0}
 .tag{display:inline-block;background:var(--bar);border-radius:6px;padding:.05rem .45rem;font-size:.8rem;color:var(--mute)}
 .hist-bar{display:flex;align-items:flex-end;gap:6px;height:110px;margin:.5rem 0}
 .hist-bar div{flex:1;background:var(--brand2);border-radius:5px 5px 0 0;min-width:14px;position:relative}
@@ -94,7 +104,7 @@ const KEY = "examCoach.v1";
 const DEFAULT_ORDER = PLAN.map(p=>p.id);
 function freshState(){
   return { order: DEFAULT_ORDER.slice(), read:{}, log:[], tests:[], q:{}, extraQ:[],
-    settings:{ time:"07:00", goal:10, notifs:false, start:"2026-11-23", deadline:"2027-04-30", testDay:0 },
+    settings:{ time:"07:00", goal:10, notifs:false, start:"2026-11-23", deadline:"2027-04-30", testDay:0, theme:{mode:"auto",accent:""} },
     notified:{ read:"", test:"" } };
 }
 let S = load();
@@ -105,6 +115,7 @@ function load(){
     const o = JSON.parse(raw), f = freshState();
     const m = Object.assign(f, o);
     m.settings = Object.assign(f.settings, o.settings||{});
+    m.settings.theme = Object.assign({mode:"auto",accent:""}, m.settings.theme||{});
     m.notified = Object.assign(f.notified, o.notified||{});
     // keep order valid & complete
     m.order = (m.order||[]).filter(id=>PLAN.some(p=>p.id===id));
@@ -140,8 +151,30 @@ function pace(){
   return { total, read, expected, delta:read-expected, daysLeft:left, perDay: left>0?Math.ceil((total-read)/left):(total-read) };
 }
 
+
+/* ---------- appearance ---------- */
+const ACCENTS=[["Sky blue",""],["Mint","#2f8a5f"],["Lavender","#6a55b8"],["Peach","#b8553f"],["Rose","#b0486f"],["Teal","#1f7f86"]];
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hex=a=>"#"+a.map(x=>Math.round(clamp(x,0,255)).toString(16).padStart(2,"0")).join("");
+const mixHex=(a,b,t)=>{ const A=hex2rgb(a),B=hex2rgb(b); return rgb2hex(A.map((x,i)=>x*(1-t)+B[i]*t)); };
+const lum=hx=>{ const [r,g,b]=hex2rgb(hx).map(x=>{ x/=255; return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4); }); return .2126*r+.7152*g+.0722*b; };
+const VARS=["--bg","--line","--brand","--brand2","--onbrand","--bar","--soft","--glow"];
+function applyTheme(){
+  const th=S.settings.theme||{mode:"auto",accent:""}, root=document.documentElement;
+  if(th.mode==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",th.mode);
+  VARS.forEach(k=>root.style.removeProperty(k));
+  const dark = th.mode==="dark" || (th.mode==="auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  if(dark || !/^#[0-9a-f]{6}$/i.test(th.accent||"")) return;
+  const a=th.accent, W="#ffffff", set=(k,v)=>root.style.setProperty(k,v);
+  set("--brand",a); set("--brand2",mixHex(a,W,.55)); set("--bg",mixHex(a,W,.93)); set("--glow",mixHex(a,W,.84));
+  set("--bar",mixHex(a,W,.86)); set("--soft",mixHex(a,W,.95)); set("--line",mixHex(a,W,.8));
+  set("--onbrand", lum(a)>.5 ? "#1b2433" : "#ffffff");
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",mixHex(a,W,.84));
+}
+if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+
 /* ---------- views ---------- */
-const VIEWS = { today:"Today", plan:"Plan", test:"Weekly test", history:"Progress", settings:"Settings" };
+const VIEWS = { today:"Today", plan:"Plan", test:"Weekly test", history:"Progress", library:"Search", questions:"Questions", help:"Help", settings:"Settings" };
 let current = "today", quiz = null;
 
 function renderNav(){
@@ -158,7 +191,7 @@ function go(v){ current=v; render(); window.scrollTo({top:0}); }
 function render(){
   renderNav();
   const v=$("#view"); v.replaceChildren();
-  ({today:viewToday, plan:viewPlan, test:viewTest, history:viewHistory, settings:viewSettings})[current](v);
+  ({today:viewToday, plan:viewPlan, test:viewTest, history:viewHistory, library:viewLibrary, questions:viewQuestions, help:viewHelp, settings:viewSettings})[current](v);
 }
 
 function testDue(){
@@ -171,8 +204,8 @@ function testDue(){
 
 function viewToday(v){
   const id=currentId(), p=pace();
-  if(!readToday()) v.append(h("div",{class:"banner"},"You haven't logged any reading today. Even a few pages keeps the streak alive."));
-  else v.append(h("div",{class:"banner good"},"Reading logged today. Nice. Now do your Anki and a few practice questions."));
+  if(!readToday()) v.append(h("div",{class:"banner"},"Hi! No reading logged yet today. Even a few pages keeps your streak going."));
+  else v.append(h("div",{class:"banner good"},"Reading logged. Nice work! Now do your Anki cards and a few practice questions."));
   if(testDue()) v.append(h("div",{class:"banner"},"Your weekly test is due. ",h("button",{class:"btn alt",type:"button",onclick:()=>go("test")},"Take it now")));
 
   const card=h("div",{class:"card"}); card.append(h("h2",null,"Today's reading"));
@@ -188,7 +221,11 @@ function viewToday(v){
       h("button",{class:"btn",type:"button",onclick:()=>{ markRead(id, b-r); }},"Done: I read pp. "+a+"–"+b),
       h("span",{class:"mute"},"or"), amt,
       h("button",{class:"btn alt",type:"button",onclick:()=>{ const n=Math.floor(Number(amt.value)); if(n>=1) markRead(id,n); }},"Log custom pages")));
-    card.append(h("p",{class:"mute small"},"Read actively: after each section, do the matching Anki cards and a few practice questions."));
+    card.append(h("ol",{class:"steps"},
+      h("li",null,h("b",null,"Read "),"pp. "+a+"–"+b+" of "+s.name+(hint?" ("+hint+")":"")+"."),
+      h("li",null,h("b",null,"Anki, new cards: "),"open your "+s.name+" deck and learn the new cards that match these pages."),
+      h("li",null,h("b",null,"Anki, reviews: "),"clear all due cards across every deck."),
+      h("li",null,h("b",null,"Practice: "),"answer a few questions on this section, then log it below.")));
   }
   v.append(card);
 
@@ -288,7 +325,7 @@ function viewQuiz(v){
     [...box.children].forEach(b=>{ b.disabled=true; const k=Number(b.dataset.oi);
       if(k===q.a){ b.classList.add("right"); b.prepend("✓ "); }
       else if(k===oi){ b.classList.add("wrong"); b.prepend("✗ "); } });
-    fb.append(h("div",{class:"why"},h("b",null,ok?"Correct. ":"Not quite. "),q.w,h("div",{class:"mute small"},"Source: "+subj(q.s).name+", page "+q.p)),
+    fb.append(h("div",{class:"why"},h("b",null,ok?"Correct. ":"Not quite. "),q.w,h("div",{class:"mute small"},"Source: "+subj(q.s).name+", page "+q.p+" "),h("button",{class:"btn alt",type:"button",onclick:()=>openHandout(q.s,q.p)},"Open handout p."+q.p)),
       h("button",{class:"btn",type:"button",onclick:()=>{ if(quiz.i<total-1){ quiz.i++; render(); } else finish(); }},quiz.i<total-1?"Next":"See results"));
   }
 }
@@ -343,6 +380,217 @@ function viewHistory(v){
   v.append(wc);
 }
 
+
+function importQuestions(arr){
+  if(!Array.isArray(arr)) throw new Error("not a list");
+  const good=arr.filter(validateQ).map((x,i)=>({id:"x-"+x.s+"-"+x.p+"-"+Date.now()+"-"+i,s:x.s,p:x.p,q:x.q,o:x.o,a:x.a,w:x.w||""}));
+  S.extraQ=S.extraQ.concat(good); save(); return good.length;
+}
+function viewQuestions(v){
+  const intro=h("div",{class:"card"},h("h2",null,"Add your own questions"),
+    h("p",null,"Three ways to add questions. They're saved in this browser and show up in your weekly test once you've read that page."),
+    h("p",{class:"mute small"},allQ().length+" questions loaded ("+window.QS.length+" built in, "+S.extraQ.length+" added by you)."));
+  v.append(intro);
+
+  // A: single question form
+  const f=h("div",{class:"card"}); f.append(h("h2",null,"1. Type one in"));
+  const sel=h("select",{class:"field","aria-label":"Subject"},...PLAN.map(p=>h("option",{value:p.id},p.name)));
+  const pg=h("input",{type:"number",min:"1",value:"1","aria-label":"Handout page"});
+  const qt=h("textarea",{"aria-label":"Question"});
+  const opts=[0,1,2,3].map(i=>h("input",{class:"field",type:"text",placeholder:"Option "+"ABCD"[i],"aria-label":"Option "+"ABCD"[i]}));
+  const cs=h("select",{"aria-label":"Correct option"},...["A","B","C","D"].map((x,i)=>h("option",{value:i},x)));
+  const why=h("textarea",{"aria-label":"Explanation",placeholder:"Why is it right? (optional)"});
+  const msg=h("p",{class:"mute small",role:"status"});
+  f.append(h("label",null,"Subject"),sel,h("label",null,"Handout page it comes from"),pg,h("label",null,"Question"),qt,h("label",null,"Answer options"),...opts,
+    h("label",null,"Correct option"),cs,h("label",null,"Explanation"),why,
+    h("div",{class:"row",style:"margin-top:.7rem"},h("button",{class:"btn",type:"button",onclick:()=>{
+      const o=opts.map(x=>x.value.trim()), item={s:sel.value,p:Math.floor(Number(pg.value)),q:qt.value.trim(),o,a:Number(cs.value),w:why.value.trim()};
+      if(!validateQ(item)||o.some(x=>!x)){ msg.textContent="Please fill the question and all four options, and pick a valid page."; return; }
+      importQuestions([item]); msg.textContent="Added! It will appear in tests once you've read page "+item.p+".";
+      qt.value="";why.value="";opts.forEach(x=>x.value=""); }},"Add question")),msg);
+  v.append(f);
+
+  // B: upload a file
+  const u=h("div",{class:"card"}); u.append(h("h2",null,"2. Upload a file"),
+    h("p",{class:"mute small"},"Choose a .json file containing a list of questions (format below). Good for adding many at once, or for restoring a question bank on a new phone."));
+  const fi=h("input",{type:"file",accept:"application/json",hidden:true,onchange:async e=>{
+    const file=e.target.files[0]; if(!file) return;
+    try{ const n=importQuestions(JSON.parse(await file.text())); alert("Imported "+n+" questions."); render(); }
+    catch(err){ alert("Couldn't read that file. It should be a JSON list of questions."); }
+    e.target.value=""; }});
+  u.append(h("div",{class:"row"},h("button",{class:"btn",type:"button",onclick:()=>fi.click()},"Choose .json file"),fi,
+    h("button",{class:"btn alt",type:"button",onclick:()=>download("my-questions.json",JSON.stringify(S.extraQ.map(({s,p,q,o,a,w})=>({s,p,q,o,a,w})),null,2),"application/json")},"Download my added questions")));
+  v.append(u);
+
+  // C: paste
+  const pcard=h("div",{class:"card"}); pcard.append(h("h2",null,"3. Paste a list"));
+  const ta=h("textarea",{"aria-label":"Paste JSON questions",placeholder:'[{"s":"peds","p":12,"q":"Question?","o":["A","B","C","D"],"a":0,"w":"Why"}]'});
+  pcard.append(ta,h("div",{class:"row",style:"margin-top:.6rem"},h("button",{class:"btn",type:"button",onclick:()=>{
+    try{ const n=importQuestions(JSON.parse(ta.value)); ta.value=""; alert("Imported "+n+" questions."); render(); }
+    catch(err){ alert("That doesn't look like a valid list of questions."); } }},"Import pasted list")));
+  pcard.append(h("p",{class:"mute small"},"Fields: s = subject id, p = handout page, q = question, o = list of options, a = number of the correct option (0 is the first), w = explanation."));
+  pcard.append(h("p",{class:"mute small"},"Subject ids: "+PLAN.map(p=>p.id+" = "+p.name).join("; ")));
+  v.append(pcard);
+
+  const dcard=h("div",{class:"card"}); dcard.append(h("h2",null,"Questions you added"));
+  if(!S.extraQ.length) dcard.append(h("p",{class:"mute"},"None yet."));
+  else{ const ul=h("ul",{class:"clean"}); S.extraQ.slice().reverse().slice(0,30).forEach(q=>ul.append(h("li",null,h("b",null,subj(q.s).name+" p."+q.p),": "+q.q+" ",
+    h("button",{class:"btn alt",type:"button",onclick:()=>{ S.extraQ=S.extraQ.filter(x=>x.id!==q.id); save(); render(); }},"Remove")))); dcard.append(ul); }
+  v.append(dcard);
+}
+
+function viewHelp(v){
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"How to use this site"),
+    h("ol",{class:"steps"},
+      h("li",null,h("b",null,"Set where you are. "),"Open ",h("b",null,"Plan")," and type how many pages you've actually read in each subject (everything starts at 0)."),
+      h("li",null,h("b",null,"Read the pages shown on Today. "),"Tap Done when finished, or log a custom number if you read more or less."),
+      h("li",null,h("b",null,"Do Anki for the same pages. "),"In Anki, open that subject's deck and learn the new cards that match the pages you just read, then clear your due reviews. Log the counts on Today."),
+      h("li",null,h("b",null,"Answer a few practice questions "),"and log them."),
+      h("li",null,h("b",null,"Take the weekly test "),"on your test day. It only asks about pages you've read. Re-read the pages shown for anything you miss."),
+      h("li",null,h("b",null,"Find a topic fast. "),"In ",h("b",null,"Search"),", add your PDF handouts once (they stay on your device), then search any term to see which pages mention it."),
+      h("li",null,h("b",null,"Add more questions "),"any time from the ",h("b",null,"Questions")," tab.")));
+  v.append(c);
+  const r=h("div",{class:"card"}); r.append(h("h2",null,"Set up reminders"),
+    h("ul",{class:"clean"},
+      h("li",null,"Settings > Google Calendar: one tap adds a repeating daily reminder and weekly test. You can also download a 4-week plan that lists each day's exact pages."),
+      h("li",null,"Settings > Download calendar reminders (.ics) works with Apple, Outlook and other calendars."),
+      h("li",null,"Browser notifications only work while this page is open."),
+      h("li",null,"The GitHub reminder issues come from the repo's Action; see the README in the repo.")),
+    h("p",{class:"mute small"},"Progress is saved in this browser only. Use Settings > Export backup to move it to another device."));
+  v.append(r);
+}
+
+/* ---------- library core (pure functions) ---------- */
+function guessSubject(name){
+  const n=name.toUpperCase();
+  if(/PHARMACOLOGY.*(PRACTICE|TEST)/.test(n)) return "pharmaPT";
+  if(/PATHOLOGY.*ADDENDUM/.test(n)) return "pathAdd";
+  if(/PATHOLOGY.*ATLAS/.test(n)) return "pathAtlas";
+  if(/PHARMACOLOGY.*SUPER/.test(n)) return "pharmaST";
+  if(/MICROBIOLOGY.*SUPER/.test(n)) return "microST";
+  const map=[["PEDIATRIC","peds"],["MICROBIOLOGY","micro"],["PATHOLOGY","path"],["PHARMACOLOGY","pharma"],["PHYSIOLOGY","physio"],["BIOCHEM","biochem"],["ANATOMY","anat"],["OB-GYN","obgyn"],["OB_GYN","obgyn"],["OBGYN","obgyn"],["PREVENTIVE","prev"],["SURGERY","surg"],["INTERNAL","im"],["LMMJE","lmmje"]];
+  for(const [k,id] of map) if(n.includes(k)) return id;
+  return null;
+}
+// Drop header/footer text that repeats on most pages, and "Page X of Y" markers.
+function cleanPages(rawPages){
+  const n=rawPages.length, freq=new Map();
+  rawPages.forEach(items=>new Set(items.map(s=>s.trim()).filter(Boolean)).forEach(s=>freq.set(s,(freq.get(s)||0)+1)));
+  const cut = n>=5 ? n*0.4 : Infinity;
+  return rawPages.map(items=>items.filter(s=>{ const t=s.trim(); return t && !(freq.get(t)>cut); })
+    .join(" ").replace(/Page\s+\d+\s+of\s+\d+/gi," ").replace(/\s+/g," ").trim());
+}
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function countOcc(hay,needle){ let c=0,i=0; while((i=hay.indexOf(needle,i))!==-1){ c++; i+=needle.length; } return c; }
+function searchPages(records,query,subjFilter,limit){
+  const terms=fold(query).split(/\s+/).filter(Boolean); if(!terms.length) return [];
+  const phrase=terms.join(" "), out=[];
+  for(const r of records){
+    if(subjFilter && r.subj!==subjFilter) continue;
+    for(let i=0;i<r.pages.length;i++){
+      const low=fold(r.pages[i]); let score=0, ok=true;
+      for(const t of terms){ const c=countOcc(low,t); if(!c){ ok=false; break; } score+=c; }
+      if(!ok) continue;
+      if(terms.length>1 && low.includes(phrase)) score+=5;
+      const at=low.indexOf(terms[0]), from=Math.max(0,at-90);
+      out.push({name:r.name,subj:r.subj,page:i+1,score,snip:(from>0?"…":"")+r.pages[i].slice(from,at+terms[0].length+140)+"…",terms});
+    }
+  }
+  out.sort((a,b)=>b.score-a.score||a.page-b.page);
+  return out.slice(0,limit||60);
+}
+
+/* ---------- library storage (IndexedDB) ---------- */
+const idb=()=>new Promise((res,rej)=>{ if(!window.indexedDB) return rej(new Error("no indexedDB")); const r=indexedDB.open("examCoachLib",1); r.onupgradeneeded=()=>r.result.createObjectStore("files",{keyPath:"name"}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+const idbReq=(mode,fn)=>idb().then(db=>new Promise((res,rej)=>{ const tx=db.transaction("files",mode); const rq=fn(tx.objectStore("files")); tx.oncomplete=()=>res(rq&&rq.result); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); }));
+const libAll=()=>idbReq("readonly",s=>s.getAll());
+const libPut=rec=>idbReq("readwrite",s=>s.put(rec));
+const libDel=name=>idbReq("readwrite",s=>s.delete(name));
+let pdfReady=null;
+function loadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve();
+  if(pdfReady) return pdfReady;
+  pdfReady=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="vendor/pdf.min.js";
+    s.onload=()=>{ window.pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js"; res(); };
+    s.onerror=()=>{ pdfReady=null; rej(new Error("Couldn't load the PDF reader")); }; document.head.append(s); });
+  return pdfReady;
+}
+async function extractPdf(file,onProgress){
+  await loadPdfJs();
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, raw=[];
+  for(let i=1;i<=pdf.numPages;i++){ const pg=await pdf.getPage(i), tc=await pg.getTextContent(); raw.push(tc.items.map(x=>x.str)); pg.cleanup(); if(onProgress) onProgress(i,pdf.numPages); }
+  return cleanPages(raw);
+}
+const EXTRA_LABELS={pharmaPT:"Pharmacology Practice Test"};
+const subjLabel=id=>(subj(id)&&subj(id).name)||EXTRA_LABELS[id]||"Other";
+let lib=null, libMsg="", libResults=null, libQuery={q:"",s:""};
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function highlight(text,terms){
+  const re=new RegExp("("+terms.map(esc).join("|")+")","gi"); const out=[];
+  text.split(re).forEach((part,i)=>{ if(!part) return; out.push(i%2? h("mark",null,part) : part); });
+  return out;
+}
+async function openHandout(subjId,page,rec){
+  const win=window.open("","_blank");
+  try{
+    const all=rec?[rec]:(await libAll()).filter(r=>r.subj===subjId && r.blob);
+    const r=all.find(x=>x.blob);
+    if(!r){ if(win) win.close(); alert("No stored copy of that handout yet. Add the PDF in the Search tab (with 'Keep a copy' ticked)."); return; }
+    const url=URL.createObjectURL(r.blob)+"#page="+page;
+    if(win) win.location.href=url; else location.href=url;
+  }catch(e){ if(win) win.close(); alert("Couldn't open the handout on this device."); }
+}
+function viewLibrary(v){
+  if(lib===null){ libAll().then(r=>{ lib=r; if(current==="library") render(); }).catch(()=>{ lib=[]; libMsg="This browser blocked local storage, so handouts can't be saved here."; if(current==="library") render(); }); v.append(h("div",{class:"card"},"Loading your library…")); return; }
+  const c=h("div",{class:"card"}); c.append(h("h2",null,"Your handouts (kept on this device only)"),
+    h("p",{class:"mute small"},"Add your PDFs once. The site reads their text in your browser and stores it here so you can search by topic and see which page it's on. Nothing is uploaded anywhere."));
+  const status=h("p",{role:"status",class:"small"},libMsg);
+  const keep=h("input",{type:"checkbox",id:"keep",checked:true});
+  const fi=h("input",{type:"file",accept:"application/pdf",multiple:true,hidden:true,onchange:async e=>{
+    const files=[...e.target.files]; e.target.value=""; if(!files.length) return;
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      try{
+        const pages=await extractPdf(f,(p,n)=>{ status.textContent="Reading "+f.name+" ("+(i+1)+"/"+files.length+"): page "+p+" of "+n; });
+        await libPut({name:f.name,subj:guessSubject(f.name),pages,blob:keep.checked?f:null,added:Date.now()});
+      }catch(err){ libMsg="Couldn't read "+f.name+": "+(err&&err.message||"unknown error"); render(); return; }
+    }
+    lib=await libAll(); libMsg="Done. "+files.length+" file(s) added."; libResults=null; render();
+  }});
+  c.append(h("div",{class:"row"},h("button",{class:"btn",type:"button",onclick:()=>fi.click()},"Add PDF handouts"),fi,
+    h("label",{style:"display:inline-flex;gap:.4rem;align-items:center;margin:0;font-weight:400"},keep,"Keep a copy so I can open pages")),status);
+  if(!lib.length) c.append(h("p",{class:"mute"},"No handouts added yet. Tip: select several PDFs at once. Indexing about 100 pages takes a few seconds."));
+  else{
+    const tb=h("table"); tb.append(h("tr",null,h("th",null,"File"),h("th",null,"Subject"),h("th",null,"Pages"),h("th",null,"")));
+    lib.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(r=>{
+      const sel=h("select",{"aria-label":"Subject for "+r.name,onchange:async e=>{ r.subj=e.target.value||null; await libPut(r); render(); }},
+        h("option",{value:""},"Other"),...[...PLAN.map(p=>[p.id,p.name]),["pharmaPT","Pharmacology Practice Test"]].map(([id,n])=>h("option",{value:id,selected:r.subj===id},n)));
+      tb.append(h("tr",null,h("td",{class:"small"},r.name),h("td",null,sel),h("td",null,String(r.pages.length)+(r.blob?"":" (text only)")),
+        h("td",null,h("button",{class:"btn alt",type:"button",onclick:async()=>{ if(confirm("Remove "+r.name+" from this device?")){ await libDel(r.name); lib=await libAll(); libResults=null; render(); } }},"Remove"))));
+    });
+    c.append(h("div",{style:"overflow-x:auto"},tb));
+  }
+  v.append(c);
+
+  const sc=h("div",{class:"card"}); sc.append(h("h2",null,"Search by topic"));
+  const q=h("input",{type:"search",class:"field",placeholder:"e.g. kernicterus, hot tub, 21-hydroxylase","aria-label":"Search handouts",value:libQuery.q});
+  const present=[...new Set(lib.map(r=>r.subj))];
+  const ss=h("select",{"aria-label":"Limit to subject"},h("option",{value:""},"All subjects"),...present.map(id=>h("option",{value:id||"",selected:libQuery.s===id},subjLabel(id))));
+  const go1=()=>{ libQuery={q:q.value,s:ss.value}; libResults=searchPages(lib,q.value,ss.value||null,60); render(); };
+  q.addEventListener("keydown",e=>{ if(e.key==="Enter") go1(); });
+  sc.append(h("div",{class:"row"},q),h("div",{class:"row",style:"margin-top:.5rem"},ss,h("button",{class:"btn",type:"button",onclick:go1},"Search")));
+  if(libResults){
+    sc.append(h("p",{class:"mute small"},libResults.length?("Top "+libResults.length+" pages (more matches ranks higher). Page numbers match the PDF page."):"No matches. Try fewer or simpler words. Image-only pages (like atlas photos) can't be searched."));
+    libResults.forEach(r=>{
+      const rec=lib.find(x=>x.name===r.name);
+      sc.append(h("div",{class:"hit"},h("div",null,h("b",null,subjLabel(r.subj)+" · page "+r.page)," ",h("span",{class:"tag"},r.name)),
+        h("div",{class:"small"},highlight(r.snip,r.terms)),
+        rec&&rec.blob?h("button",{class:"btn alt",type:"button",style:"margin-top:.4rem",onclick:()=>openHandout(r.subj,r.page,rec)},"Open PDF at page "+r.page):null));
+    });
+  }
+  v.append(sc);
+}
+
 /* ---------- settings, reminders, backup ---------- */
 function icsDate(d,t){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+t.replace(":","")+"00"; }
 function buildICS(){
@@ -356,6 +604,32 @@ function buildICS(){
     ev("daily","Study: read pages + Anki","Open the study site, read today's pages, do Anki and a few practice questions.","FREQ=DAILY"),
     ev("weekly","Weekly test","Take your weekly test and review the misses.","FREQ=WEEKLY;BYDAY="+dow),
     "END:VCALENDAR"].join("\r\n");
+}
+
+function gcalLink(title,details,rrule,weekly){
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
+  const [hh,mm]=S.settings.time.split(":").map(Number), d=new Date(); d.setHours(hh,mm,0,0);
+  if(d<new Date()) d.setDate(d.getDate()+1);
+  if(weekly) while(d.getDay()!==S.settings.testDay) d.setDate(d.getDate()+1);
+  const end=new Date(d.getTime()+30*60000), f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+"T"+pad(x.getHours())+pad(x.getMinutes())+"00";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&details="+encodeURIComponent(details)+"&dates="+f(d)+"/"+f(end)+"&recur="+encodeURIComponent("RRULE:"+rrule)+"&ctz="+encodeURIComponent(tz);
+}
+function planDays(n){
+  const read={}; S.order.forEach(id=>read[id]=readOf(id)); const out=[], g=S.settings.goal;
+  for(let i=0;i<n;i++){
+    const d=new Date(); d.setDate(d.getDate()+i);
+    const id=S.order.find(x=>read[x]<subj(x).pages); let title;
+    if(!id) title="Review + practice questions";
+    else{ const a=read[id]+1, b=Math.min(subj(id).pages,read[id]+g); read[id]=b; title="Read "+subj(id).name+" pp. "+a+"–"+b+" + Anki"; }
+    if(d.getDay()===S.settings.testDay) title="Weekly test + "+title;
+    out.push({d,title});
+  }
+  return out;
+}
+function buildPlanICS(n){
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z"), url=location.href.split("#")[0];
+  const ev=planDays(n).map(({d,title})=>["BEGIN:VEVENT","UID:plan-"+ymd(d).replace(/-/g,"")+"@exam-coach","DTSTAMP:"+stamp,"DTSTART:"+icsDate(d,S.settings.time),"DURATION:PT30M","SUMMARY:"+title,"DESCRIPTION:Read, then Anki new cards, reviews and practice questions. "+url,"END:VEVENT"].join("\r\n"));
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Exam Study Coach//EN","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
 }
 function download(name,text,type){
   const a=h("a",{href:URL.createObjectURL(new Blob([text],{type})),download:name}); document.body.append(a); a.click(); a.remove();
@@ -383,6 +657,34 @@ function viewSettings(v){
     h("p",{class:"mute small"},"Best option: import the .ics into your phone calendar so the alarms fire even when this site is closed. The repo also includes a GitHub Action that opens a daily 'Study today' issue so GitHub notifies you (see README)."));
   v.append(c);
 
+
+
+  const ap=h("div",{class:"card"}); ap.append(h("h2",null,"Appearance"));
+  const th=st.theme;
+  const modeSel=h("select",{"aria-label":"Light or dark",onchange:e=>{ th.mode=e.target.value; save(); applyTheme(); render(); }},
+    ...[["auto","Match my device"],["light","Light"],["dark","Dark"]].map(([k,n])=>h("option",{value:k,selected:th.mode===k},n)));
+  ap.append(h("label",null,"Mode"),modeSel,h("label",null,"Accent color"));
+  const row=h("div",{class:"row"});
+  ACCENTS.forEach(([name,hex])=>{
+    const on=(th.accent||"")===hex;
+    row.append(h("button",{class:"sw",type:"button","aria-label":name,"aria-pressed":on?"true":"false",title:name,style:"background:"+(hex||"#3d74bd"),onclick:()=>{ th.accent=hex; save(); applyTheme(); render(); }},on?"✓":""));
+  });
+  const pick=h("input",{type:"color","aria-label":"Custom accent color",value:/^#[0-9a-f]{6}$/i.test(th.accent||"")?th.accent:"#3d74bd",onchange:e=>{ th.accent=e.target.value; save(); applyTheme(); render(); }});
+  row.append(h("label",{style:"display:inline-flex;gap:.4rem;align-items:center;margin:0 0 0 .5rem;font-weight:400"},"Custom",pick));
+  ap.append(row,h("p",{class:"mute small"},"Colors are saved on this device. Dark mode keeps its own soft navy palette."));
+  v.append(ap);
+
+  const gc=h("div",{class:"card"}); gc.append(h("h2",null,"Google Calendar"),
+    h("p",{class:"mute small"},"One tap adds a repeating event with your reminder time. Google opens a pre-filled page; press Save there."));
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+  gc.append(h("div",{class:"row"},
+    h("a",{class:"btn",href:gcalLink("Study: read pages + Anki","Open the study site: "+location.href.split("#")[0],"FREQ=DAILY",false),target:"_blank",rel:"noopener"},"Add daily reminder"),
+    h("a",{class:"btn alt",href:gcalLink("Weekly test","Take your weekly test: "+location.href.split("#")[0],"FREQ=WEEKLY;BYDAY="+["SU","MO","TU","WE","TH","FR","SA"][st.testDay],true),target:"_blank",rel:"noopener"},"Add weekly test")));
+  gc.append(h("p",{class:"mute small"},"Times use your device time zone ("+tz+"). To get alerts, set a default notification in Google Calendar settings."));
+  gc.append(h("div",{class:"row",style:"margin-top:.6rem"},h("button",{class:"btn alt",type:"button",onclick:()=>download("reading-plan-4-weeks.ics",buildPlanICS(28),"text/calendar")},"Download 4-week reading plan (.ics)")),
+    h("p",{class:"mute small"},"The plan file puts each day's exact pages in your calendar (for example 'Read Pediatrics pp. 1–10 + Anki'). In Google Calendar: Settings > Import & export > Import. It assumes you read as planned, so re-download it whenever you fall behind; events keep the same ids, so re-importing updates them instead of duplicating."));
+  v.append(gc);
+
   const d=h("div",{class:"card"}); d.append(h("h2",null,"Dates"));
   d.append(h("label",null,"Tracking start"),h("input",{type:"date",value:st.start,onchange:e=>{ if(e.target.value){ st.start=e.target.value; save(); } }}),
            h("label",null,"Milestone (all material read)"),h("input",{type:"date",value:st.deadline,onchange:e=>{ if(e.target.value){ st.deadline=e.target.value; save(); renderNav(); } }}));
@@ -396,18 +698,11 @@ function viewSettings(v){
       S=Object.assign(freshState(),o); S.settings=Object.assign(freshState().settings,o.settings||{}); save(); alert("Backup restored."); render(); }
     catch(err){ alert("That file isn't a valid backup."); }
   }});
-  const qIn=h("input",{type:"file",accept:"application/json",hidden:true,onchange:async e=>{
-    const f=e.target.files[0]; if(!f) return;
-    try{ const arr=JSON.parse(await f.text()); if(!Array.isArray(arr)) throw 0;
-      const good=arr.filter(validateQ).map((x,i)=>({id:"x-"+x.s+"-"+x.p+"-"+Date.now()+"-"+i,s:x.s,p:x.p,q:x.q,o:x.o,a:x.a,w:x.w||""}));
-      S.extraQ=S.extraQ.concat(good); save(); alert("Imported "+good.length+" of "+arr.length+" questions."); render(); }
-    catch(err){ alert("Couldn't read that file. Expected a JSON array of {s,p,q,o,a,w}."); }
-  }});
   b.append(h("div",{class:"row"},
     h("button",{class:"btn alt",type:"button",onclick:()=>download("exam-coach-backup-"+today()+".json",JSON.stringify(S),"application/json")},"Export backup"),
     h("button",{class:"btn alt",type:"button",onclick:()=>fileIn.click()},"Restore backup"),
-    h("button",{class:"btn alt",type:"button",onclick:()=>qIn.click()},"Import questions"),fileIn,qIn),
-    h("p",{class:"mute small"},allQ().length+" questions loaded ("+S.extraQ.length+" imported). Question format: {\"s\":\"peds\",\"p\":12,\"q\":\"...\",\"o\":[\"A\",\"B\",\"C\",\"D\"],\"a\":0,\"w\":\"why\"}"));
+    h("button",{class:"btn alt",type:"button",onclick:()=>go("questions")},"Add or upload questions"),fileIn),
+    h("p",{class:"mute small"},allQ().length+" questions loaded ("+S.extraQ.length+" added by you)."));
   b.append(h("div",{class:"row",style:"margin-top:.6rem"},h("button",{class:"btn danger",type:"button",onclick:()=>{ if(confirm("Erase all progress, logs and test history on this device?")){ S=freshState(); save(); render(); } }},"Reset everything")));
   v.append(b);
 }
@@ -424,7 +719,7 @@ function tick(){
 setInterval(tick,60000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ tick(); if(current==="today") render(); } });
 
-render(); tick();
+applyTheme(); render(); tick();
 </script>
 </body>
 </html>
